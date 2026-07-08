@@ -1,6 +1,10 @@
 let currentFilter = 'all';
 const wished = new Set();
 
+const goToProductDetail = (id) => {
+    window.location.href = `page-chitietsanpham.html?id=${id}`;
+};
+
 const toggleWish = (btn, id) => {
     if (wished.has(id)) {
         wished.delete(id);
@@ -53,7 +57,7 @@ const renderProducts = (filter, keyword = '') => {
     }
 
     grid.innerHTML = list.map(p => `
-        <div class="product-card" data-cat="${p.cat}" onclick="openProductModal(${p.id})">
+        <div class="product-card" data-cat="${p.cat}" onclick="goToProductDetail(${p.id})">
             <div class="product-thumb">
                 ${thumbHTML(p)}
                 ${badgeHTML(p)}

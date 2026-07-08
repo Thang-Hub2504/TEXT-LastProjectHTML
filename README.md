@@ -178,7 +178,7 @@ Sinh viên cập nhật thông tin cá nhân tại đây:
 Họ và tên:  Nguyễn Hoàng Thắng
 Mã số sinh viên:   110125149
 Lớp:    DA25TT1
-Tên đề tài:   Thiết kế website tư vấn sản phẩm liên quan đến máy tính bằng html, css, javascript và bootstrap
+Tên đề tài:   Thiết kế website bán sản phẩm liên quan đến máy tính bằng html, css, javascript và bootstrap
 Liên kết GitHub repository:    https://github.com/TKW-22526/final-test-web-design-Thang-Hub2504
 Liên kết GitHub Pages: 
 ```
