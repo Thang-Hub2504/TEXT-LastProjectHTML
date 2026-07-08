@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CGG — Chi tiết sản phẩm</title>
+  <link rel="icon" href="../assets/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="../css/shared.css" />
+  <link rel="stylesheet" href="../css/page-chitietsanpham.css" />
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="logo-block">
+      <a href="../index.html" style="display:flex;align-items:center;gap:14px;">
+        <div class="logo-text">C<span class="logo-accent">G</span>G</div>
+        <div class="logo-tagline">BRINGING YOU<br>TO THE HOBBY VERSE</div>
+      </a>
+    </div>
+    <div class="search-wrapper">
+      <div class="search-bar">
+        <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input type="text" class="search-input" placeholder="Tìm kiếm sản phẩm..." />
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <ul class="nav-list">
+      <li><a href="../index.html" class="nav-link">Trang chủ</a></li>
+      <li><a href="page-sanpham.html" class="nav-link active">Sản phẩm</a></li>
+      <li><a href="page-tintuc.html" class="nav-link">Tin tức</a></li>
+      <li><a href="page-congdong.html" class="nav-link">Cộng đồng</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="page-yeuthich.html">
+        <button class="btn-icon" title="Yêu thích">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+        </button>
+      </a>
+      <a href="page-dangnhap.html"><button class="btn-login">Đăng nhập</button></a>
+    </div>
+  </nav>
+
+  <div class="main">
+
+    <div class="breadcrumb" id="breadcrumb"></div>
+
+    <div id="not-found" class="not-found">
+      <div class="nf-icon">🔍</div>
+      <h2>Không tìm thấy sản phẩm</h2>
+      <p>Sản phẩm bạn tìm không tồn tại hoặc đã bị gỡ khỏi cửa hàng.</p>
+      <a href="page-sanpham.html" class="btn-explore">← Quay lại trang sản phẩm</a>
+    </div>
+
+    <div id="detail-wrap">
+      <div class="detail-thumb" id="detail-thumb"></div>
+
+      <div class="detail-info">
+        <div id="detail-badge"></div>
+        <div class="detail-cat" id="detail-cat"></div>
+        <h1 class="detail-name" id="detail-name"></h1>
+        <div class="detail-rating" id="detail-rating"></div>
+        <p class="detail-desc" id="detail-desc"></p>
+
+        <div class="detail-specs-box">
+          <div class="detail-specs-title">Thông số kỹ thuật</div>
+          <table id="detail-specs"></table>
+        </div>
+
+        <div class="detail-purchase">
+          <div class="price-block">
+            <div class="price-label">Giá bán</div>
+            <div id="detail-price"></div>
+            <div class="detail-stock" id="detail-stock"></div>
+          </div>
+          <div class="purchase-actions">
+            <div class="qty-control">
+              <button onclick="changeQty(-1)">−</button>
+              <span id="qty-value">1</span>
+              <button onclick="changeQty(1)">+</button>
+            </div>
+            <button class="btn-add-cart">🛒 Thêm vào giỏ</button>
+            <button class="btn-wish-detail" title="Yêu thích" onclick="this.classList.toggle('active')">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="related-section">
+      <div class="related-heading">Sản phẩm liên quan</div>
+      <div class="product-grid" id="related-grid"></div>
+    </div>
+
+  </div>
+
+  <footer class="footer">
+    <span class="logo-text-sm">C<span class="logo-accent">G</span>G</span>
+    <span>© 2025 CGG — Bringing you to the Hobby Verse</span>
+  </footer>
+
+  <script src="../js/products.js"></script>
+  <script src="../js/script-chitietsanpham.js"></script>
+</body>
+
+</html>

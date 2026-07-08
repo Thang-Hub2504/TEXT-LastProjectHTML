@@ -1,0 +1,161 @@
+.main {
+    padding: 0 40px 60px;
+    background: var(--off-white);
+}
+
+.filter-row {
+    display: flex;
+    gap: 8px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 7px 18px;
+    color: var(--text-mid);
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.filter-btn:hover {
+    border-color: var(--navy);
+    color: var(--navy);
+}
+
+.filter-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+}
+
+.section-block {
+    margin-bottom: 52px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.product-card {
+    background: var(--white);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color .2s, transform .25s, box-shadow .25s;
+}
+
+.product-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.product-thumb {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--navy-faint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .3s ease;
+}
+
+.product-card:hover .product-thumb img {
+    transform: scale(1.06);
+}
+
+.product-thumb .badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+}
+
+.product-thumb .badge.hot {
+    background: #e53e3e;
+}
+
+.product-info {
+    padding: 12px 14px 16px;
+}
+
+.product-cat {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+.product-name {
+    font-weight: 700;
+    font-size: 0.82rem;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    line-height: 1.4;
+}
+
+.product-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.product-price {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    color: var(--navy);
+}
+
+.btn-wish {
+    background: none;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 5px 8px;
+    color: var(--text-light);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    transition: all .2s;
+}
+
+.btn-wish:hover {
+    border-color: #e53e3e;
+    color: #e53e3e;
+}
+
+.btn-wish svg {
+    width: 14px;
+    height: 14px;
+}
