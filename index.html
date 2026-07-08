@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CGG — Trang chủ</title>
+  <meta name="description"
+    content="CGG — Cộng đồng review và mua sắm gear máy tính, bàn phím cơ, switch, keycap và phụ kiện tốt nhất Việt Nam." />
+  <link rel="icon" href=" assets/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="css/HomeDes.css" />
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/5.3.3/css/bootstrap.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body,
+    input,
+    button,
+    select,
+    textarea {
+      font-family: 'Roboto', sans-serif !important;
+    }
+
+    .hero-title,
+    .section-heading,
+    .prod-price,
+    .logo-text {
+      font-family: 'Roboto', sans-serif !important;
+    }
+  </style>
+
+  <style>
+    .home-products {
+      padding: 64px 40px 76px;
+      background: linear-gradient(180deg, var(--white) 0%, var(--off-white) 100%);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-eyebrow::before {
+      content: '';
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .section-heading {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 800;
+      font-size: 2.15rem;
+      letter-spacing: .5px;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .see-all-link {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: .3px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1.5px solid transparent;
+      transition: border-color .2s, gap .2s;
+      white-space: nowrap;
+    }
+
+    .see-all-link:hover {
+      border-bottom-color: var(--accent);
+      gap: 10px;
+    }
+
+    /* --- Product cards --- */
+    .home-products .card {
+      border: none;
+      border-radius: 18px;
+      overflow: hidden;
+      cursor: pointer;
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s;
+    }
+
+    .home-products .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 38px rgba(15, 26, 60, .18);
+    }
+
+    .home-products .card-img-top {
+      position: relative;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      background: var(--off-white);
+      overflow: hidden;
+    }
+
+    .home-products .card-img-top img {
+      transition: transform .5s ease;
+    }
+
+    .home-products .card:hover .card-img-top img {
+      transform: scale(1.08);
+    }
+
+    .home-products .card-img-top::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 26, 60, 0) 55%, rgba(15, 26, 60, .10) 100%);
+      pointer-events: none;
+    }
+
+    .home-products .card-img-top.featured-bg {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    }
+
+    .home-products .card-body {
+      padding: 18px 20px 22px;
+    }
+
+    .prod-cat {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .home-products .card-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.45;
+      margin-bottom: 10px;
+      min-height: 2.6em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .prod-price {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: .3px;
+      color: var(--navy);
+    }
+
+    .prod-badge {
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 10px rgba(15, 26, 60, .2);
+    }
+
+    .btn-wish-sm {
+      background: var(--off-white);
+      border: 1.5px solid var(--border);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all .2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .btn-wish-sm svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-wish-sm:hover {
+      border-color: #e53e3e;
+      color: #e53e3e;
+      background: #fff5f5;
+      transform: scale(1.08);
+    }
+
+    .home-filter-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .home-filter-tabs .tab-btn {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-pill);
+      padding: 8px 20px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: var(--text-mid);
+      cursor: pointer;
+      transition: all .25s;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .home-filter-tabs .tab-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .home-filter-tabs .tab-btn.active {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      border-color: var(--navy);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(15, 26, 60, .25);
+    }
+
+    #product-grid {
+      row-gap: 28px !important;
+    }
+
+    @media (max-width: 768px) {
+      .home-products {
+        padding: 40px 20px 48px;
+      }
+    }
+
+    .page-wrapper {
+      overflow: visible;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page-wrapper">
+
+    <header class="header">
+      <div class="logo-block">
+        <div class="logo-text">C<span class="logo-accent">G</span>G</div>
+        <div class="logo-tagline">BRINGING YOU<br>TO THE HOBBY VERSE</div>
+      </div>
+      <div class="search-wrapper">
+        <div class="search-bar">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" id="home-search" class="search-input" placeholder="Tìm kiếm sản phẩm, bài viết..." />
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-bar">
+      <ul class="nav-list">
+        <li><a href="index.html" class="nav-link active">Trang chủ</a></li>
+        <li><a href="html/page-sanpham.html" class="nav-link">Sản phẩm</a></li>
+        <li><a href="html/page-tintuc.html" class="nav-link">Tin tức</a></li>
+        <li><a href="html/page-congdong.html" class="nav-link">Cộng đồng</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="html/page-yeuthich.html">
+          <button class="btn-icon" title="Yêu thích">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+          </button>
+        </a>
+        <a href="html/page-dangnhap.html">
+          <button class="btn-login" id="btn-dang-nhap">Đăng nhập</button>
+        </a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <span class="hero-tag">MỚI NHẤT</span>
+        <h1 class="hero-title">Khám Phá<br>Hobby Verse</h1>
+        <p class="hero-desc">Mang đến cho bạn những Review chất lượng nhất, cộng đồng thân thiện để bạn có thể sẵn sàng
+          chia sẻ đam mê</p>
+        <a href="html/page-sanpham.html"><button class="btn-cta">Khám phá ngay</button></a>
+      </div>
+      <div class="hero-decoration">
+        <div class="deco-ring ring-1"></div>
+        <div class="deco-ring ring-2"></div>
+        <div class="deco-ring ring-3"></div>
+        <div class="deco-text">Hi!</div>
+      </div>
+    </section>
+
+    <section class="home-products" id="featured-products">
+
+      <div class="section-header">
+        <div>
+          <div class="section-eyebrow">Gear hot nhất</div>
+          <h2 class="section-heading">Sản phẩm nổi bật</h2>
+        </div>
+        <a href="html/page-sanpham.html" class="see-all-link">Xem tất cả →</a>
+      </div>
+
+      <div class="home-filter-tabs" id="home-tabs">
+        <button class="tab-btn active" data-filter="all">Tất cả</button>
+        <button class="tab-btn" data-filter="keyboard">Bàn phím</button>
+        <button class="tab-btn" data-filter="switch">Switch</button>
+        <button class="tab-btn" data-filter="keycap">Keycap</button>
+        <button class="tab-btn" data-filter="mousepad">Lót chuột</button>
+        <button class="tab-btn" data-filter="mouse">Chuột</button>
+      </div>
+
+      <div class="row g-3" id="product-grid"></div>
+
+    </section>
+
+  </div>
+
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+  <script src="js/script.js"></script>
+
+</body>
+
+</html>
